@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { posts } from "@/lib/posts";
+import Link from "next/link";
 
 type Props = {
   params: Promise<{
@@ -24,20 +25,19 @@ export default async function BlogPost({ params }: Props) {
     <>
       <header>
         <nav>
-            <ul className="flex flex-row px-8 py-6 text-md text-gray-500 gap-4">
-              <li>Home</li>
-              <li>Blog</li>
-              <li>About</li>
-            </ul>
+          <Link
+            href="/blog"
+            className="flex flex-row px-8 py-6 text-md text-gray-500 gap-4"
+          >
+            ← Back to Blog
+          </Link>
         </nav>
-
-      </header>      
+      </header>
       <main className="min-h-screen px-6 py-16">
         <article className="mx-auto max-w-3xl">
           <Post />
         </article>
       </main>
     </>
-
   );
 }
