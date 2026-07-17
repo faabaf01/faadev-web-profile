@@ -23,8 +23,8 @@ const MenuBar = () => {
               href={link.href}
               className={`px-3 py-2 rounded-md transition-colors ${
                 isActive
-                  ? "bg-blue-200 text-black font-semibold" // Active styles
-                  : "text-grey-600 hover:text-black" // Inactive styles
+                  ? "bg-white text-black font-semibold" // Active styles
+                  : "text-gray-600 hover:text-black" // Inactive styles
               }`}
             >
               {link.name}

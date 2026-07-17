@@ -1,8 +1,8 @@
 export const posts = [
   {
     slug: "first-post",
-    title: "Understanding MDX in Next.js",
-    description: "Learning Next.js and MDX",
+    title: "Folder structure and special files in Next.js",
+    description: "Exploring the folder structure and special files in Next.js",
     component: () => import("../../content/blog/first-post.mdx"),
   },
   {

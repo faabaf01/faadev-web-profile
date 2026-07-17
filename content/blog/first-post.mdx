@@ -1,9 +1,104 @@
-# My First Blog
-
-Hello!
-
-This is my **first** blog.
+# Next.js Folder Structure
 
 ```tsx
-const hello = "world";
+17 Jul 2026 - Hello world!
 ```
+<br />
+Welcome to my first post.
+
+Whenever I started a new Next.js project, I found myself being confuse on how to structure and organize the folders. 
+
+Instead of searching through old projects every time, I decided to write down the folder structure I usually follow. This serves as a personal reference for future projects, and it might also be helpful if you're looking for one way to organize a Next.js application.
+
+Keep in mind that there isn't a single correct folder structure. This is simply the organization that has worked well for me so far.
+
+## Production-Ready Folder Structure
+In Next.js, the project architecture relies on the **App Router system** inside a `/src` directory. 
+
+```tsx
+my-next-app/
+├── public/                 # Static assets (images, fonts, favicons)
+├── src/                    # Main application source code folder
+│   ├── app/                # App Router (routing & page logic)
+│   │   ├── layout.tsx      # Root Layout (app-wide wrapper HTML/body)
+│   │   ├── page.tsx        # Homepage route (/)
+│   │   ├── loading.tsx     # Global loading UI skeleton
+│   │   ├── error.tsx       # Global error boundary fallback page
+│   │   ├── (auth)/         # Route Group: Excluded from URL path
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx # Accessible at /login
+│   │   │   └── layout.tsx  # Auth-specific shared layout
+│   │   └── dashboard/      # Nested route segment
+│   │       ├── [id]/       # Dynamic route segment (e.g., /dashboard/123)
+│   │       │   └── page.tsx
+│   │       └── page.tsx    # Accessible at /dashboard
+│   ├── components/         # Global reusable UI blocks
+│   │   ├── ui/             # Atomic design elements (Buttons, Inputs)
+│   │   └── common/         # Layout modules (Navbar, Footer, Sidebar)
+│   ├── hooks/              # Custom global React hooks
+│   ├── lib/                # Third-party configurations & initializations
+│   │   ├── prisma.ts       # Database client initialization
+│   │   └── utils.ts        # Helper functions (e.g., clsx/tailwind-merge)
+│   ├── services/           # Data fetching functions / API integrations
+│   └── types/              # Global TypeScript interfaces & definitions
+├── .env.local              # Local environment variables secrets file
+├── next.config.js          # Next.js framework configuration options
+├── package.json            # Scripts, dependencies, and project metadata
+├── tailwind.config.js      # Styling framework configuration properties
+└── tsconfig.json           # Compiler rules for TypeScript
+```
+
+`[slug]` is a dynamic routing convention that is absolutely needed if your app has dynamic pages (like blog posts or product profiles).
+
+### Is the `pages/` folder still needed?
+**No.** The `pages/` folder belongs to the older Pages Router (Next.js 12 and earlier).The standard in modern Next.js applications is `src/app/`, which uses the **App Router**.
+    It is faster, supports Server Components by default, and handles layout nesting much better.
+    
+### Can `app/` and `pages/` coexist? 
+**Yes.** Next.js allows you to use both `app/` and `pages/` in the same project for backwards compatibility.
+
+
+### Is `[slug]` needed?
+
+**Yes**, but it depends on whether you are using the new `app/` router or the old `pages/` router. 
+Square brackets [ ] are how Next.js creates **Dynamic Routes** when the exact URL path is unknown ahead of time.
+
+```tsx
+    src/app/
+└── blog/
+    └── [slug]/
+        └── page.tsx   <-- Matches /blog/hello-world or /blog/my-first-post
+```
+
+Inside that page.tsx, you capture the **dynamic value** from the URL like this:
+
+```tsx
+//src/app/blog/[slug]/page.tsx
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export default async function BlogPost({ params }: PageProps) {
+  const { slug } = await params; 
+  return <h1>Viewing blog post: {slug}</h1>;
+}
+```
+
+### Special File Conventions
+
+Within the `app/` directory, specific filenames execute predefined runtime behaviors. 
+Every file name besides these listed below can be safely colocated without creating unexpected routes.
+- **`page.tsx:`** Unique UI representation that makes a route publicly accessible.
+- **`layout.tsx:`** Structural UI shared across multiple pages. Does not re-render on navigation.
+- **`loading.tsx:`** Fallback loading component built directly over React Suspense.
+- **`error.tsx:`** Runtime isolation boundary component to catch errors within children.
+- **`not-found.tsx:`** Fallback interface triggered when resource items or paths do not exist.
+- **`route.ts:`** Non-UI backend execution file to establish RESTful endpoints
+
+## Quick Summary
+
+| Question | Answer |
+| --- | --- |
+| Is `pages/` needed? | No, use `app/` for new projects |
+| Can `app/` and `pages/` coexist? | Yes |
+| Is `[slug]` required? | Yes, for dynamic routes |
